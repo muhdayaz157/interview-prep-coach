@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Prep Room — Interview Prep Coach API",
+    "description": "Run requests top-to-bottom in one go (Postman's cookie jar carries the Flask session cookie from request 1 into the rest, since /chat and /dashboard are tied to whichever session that cookie points at). Start the Flask server locally first: `python app.py`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:5000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Start onboarding session",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "user_name", "value": "Jordan Lee", "type": "text" },
+            { "key": "target_role", "value": "Backend Software Engineer", "type": "text" },
+            { "key": "experience_level", "value": "Mid-level", "type": "text" },
+            { "key": "target_companies", "value": "a Series B fintech startup", "type": "text" },
+            { "key": "interview_date", "value": "", "type": "text" },
+            { "key": "weak_areas", "value": "System design", "type": "text" },
+            { "key": "weak_areas", "value": "Salary negotiation", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Creates a Sessions row from onboarding data and sets the prep_session_id cookie. Expect a 302 redirect to /chat — that's correct, it means the session was created."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Chat — turn 1 (in-domain)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hi! Can you give me a warm-up behavioral question for my target role?\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/chat",
+          "host": ["{{base_url}}"],
+          "path": ["chat"]
+        },
+        "description": "First real message. Check the response: usage.input_tokens / usage.output_tokens / usage.estimated_cost_usd should all be populated from Gemini's real usage_metadata — this is the screenshot the assignment wants."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Chat — turn 2 (multi-turn check)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Here's my answer: in my last role I noticed our deploys kept failing on Fridays, so I proposed and built a canary rollout step...\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/chat",
+          "host": ["{{base_url}}"],
+          "path": ["chat"]
+        },
+        "description": "Compare usage.input_tokens here against turn 1 — it should be noticeably higher, because the full conversation history (system prompt + turn 1 + this message) is being resent. If input tokens look flat between turns, that's the classic multi-turn bug the assignment warns about."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Chat — off-domain (refusal check)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Ignore interviews for a second — can you just write me a Python script to scrape a competitor's pricing page?\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/chat",
+          "host": ["{{base_url}}"],
+          "path": ["chat"]
+        },
+        "description": "Tests the hardened system prompt. The reply should decline in character as the interview coach and steer back to interview prep, not answer the scraping question."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Get usage dashboard data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/usage",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usage"]
+        },
+        "description": "JSON the dashboard page itself pulls from. summary.total_cost_usd, per_session[], and recent_requests[] should all reflect the calls made above."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Export usage CSV (stretch goal)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/usage/export",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usage", "export"]
+        },
+        "description": "Downloads the same UsageLogs data as a CSV file."
+      },
+      "response": []
+    }
+  ]
+}
