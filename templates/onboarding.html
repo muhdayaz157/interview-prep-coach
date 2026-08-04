@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Prep Room — Start a session{% endblock %}
+{% block body_class %}onboarding-body{% endblock %}
+
+{% block content %}
+<section class="intake">
+  <div class="intake__card">
+    <p class="eyebrow">New coaching session</p>
+    <h1 class="intake__title">Tell your coach what you're prepping for.</h1>
+    <p class="intake__sub">
+      Prep Room only talks interviews — mock questions, structured feedback,
+      and negotiation practice for the role below. Ask it anything else and
+      it'll politely redirect you back here.
+    </p>
+
+    {% if error %}
+    <div class="alert alert--error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('start_session') }}" class="form" novalidate>
+      <div class="form__row">
+        <label for="user_name">Your name</label>
+        <input type="text" id="user_name" name="user_name" placeholder="Jordan Lee" maxlength="80" required>
+      </div>
+
+      <div class="form__row">
+        <label for="target_role">Target role</label>
+        <input type="text" id="target_role" name="target_role" placeholder="Backend Software Engineer" maxlength="120" required>
+      </div>
+
+      <div class="form__row form__row--split">
+        <div>
+          <label for="experience_level">Experience level</label>
+          <select id="experience_level" name="experience_level" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="Entry-level">Entry-level</option>
+            <option value="Mid-level">Mid-level</option>
+            <option value="Senior">Senior</option>
+            <option value="Executive">Executive / Leadership</option>
+          </select>
+        </div>
+        <div>
+          <label for="interview_date">Interview date <span class="optional">optional</span></label>
+          <input type="date" id="interview_date" name="interview_date">
+        </div>
+      </div>
+
+      <div class="form__row">
+        <label for="target_companies">Target companies <span class="optional">optional</span></label>
+        <input type="text" id="target_companies" name="target_companies" placeholder="e.g. Stripe, a Series B fintech startup" maxlength="200">
+      </div>
+
+      <fieldset class="form__row form__fieldset">
+        <legend>Where do you want the most help?</legend>
+        <div class="checkbox-grid">
+          {% for area in ["Behavioral questions", "Technical / coding questions", "System design", "Salary negotiation", "Communication & clarity", "Interview anxiety"] %}
+          <label class="checkbox">
+            <input type="checkbox" name="weak_areas" value="{{ area }}">
+            <span>{{ area }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn--primary btn--block">Start coaching session</button>
+    </form>
+  </div>
+
+  <aside class="intake__aside">
+    <div class="scope-card">
+      <p class="eyebrow">In scope</p>
+      <ul class="scope-list scope-list--yes">
+        <li>Mock interview questions for your exact role &amp; level</li>
+        <li>STAR-method feedback on your answers</li>
+        <li>Targeted coaching on your weak areas</li>
+        <li>Salary &amp; offer negotiation practice</li>
+      </ul>
+    </div>
+    <div class="scope-card scope-card--muted">
+      <p class="eyebrow eyebrow--muted">Out of scope</p>
+      <ul class="scope-list scope-list--no">
+        <li>General coding help unrelated to interviews</li>
+        <li>Medical, legal, or financial advice</li>
+        <li>Anything outside interview prep</li>
+      </ul>
+    </div>
+  </aside>
+</section>
+{% endblock %}

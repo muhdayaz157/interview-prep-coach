@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Prep Room{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,550;9..144,650&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand" href="{{ url_for('onboarding') }}">
+      <span class="brand__mark">PR</span>
+      <span class="brand__word">Prep Room</span>
+    </a>
+
+    <nav class="topnav__links">
+      <a href="{{ url_for('chat_page') }}" class="topnav__link {% block nav_chat %}{% endblock %}">Chat</a>
+      <a href="{{ url_for('dashboard_page') }}" class="topnav__link {% block nav_dash %}{% endblock %}">Dashboard</a>
+    </nav>
+
+    {% if active_session %}
+    <div class="session-chip">
+      <span class="session-chip__dot-icon" aria-hidden="true"></span>
+      <span class="session-chip__name">{{ active_session.user_name }}</span>
+      <span class="session-chip__sep">·</span>
+      <span class="session-chip__role">{{ active_session.onboarding_data.target_role }}</span>
+      <a href="{{ url_for('onboarding') }}" class="session-chip__new">New session</a>
+    </div>
+    {% else %}
+    <div class="session-chip session-chip--empty">
+      <a href="{{ url_for('onboarding') }}" class="session-chip__new">Start a session</a>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main class="page">
+{% block content %}{% endblock %}
+</main>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

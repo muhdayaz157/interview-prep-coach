@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Prep Room{% endblock %}
+{% block nav_dash %}is-active{% endblock %}
+{% block body_class %}dashboard-body{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+  <div class="dashboard__header">
+    <div>
+      <p class="eyebrow">Cost &amp; usage</p>
+      <h1>Token &amp; cost ledger</h1>
+      <p class="dashboard__sub">Every row is one real call to <span class="model-chip" id="model-name">…</span>, priced from Google's published per-token rates.</p>
+    </div>
+    <button id="export-csv" class="btn btn--ghost">Export CSV</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <p class="stat-card__label">Total requests</p>
+      <p class="stat-card__value" id="stat-requests">–</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-card__label">Input tokens</p>
+      <p class="stat-card__value" id="stat-input">–</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-card__label">Output tokens</p>
+      <p class="stat-card__value" id="stat-output">–</p>
+    </div>
+    <div class="stat-card stat-card--accent">
+      <p class="stat-card__label">Estimated cost</p>
+      <p class="stat-card__value" id="stat-cost">–</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel__title">Tokens per request</h2>
+    <div class="chart-wrap">
+      <canvas id="usage-chart" height="90"></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel__title">Per-session breakdown</h2>
+    <div class="table-wrap">
+      <table class="data-table" id="session-table">
+        <thead>
+          <tr>
+            <th>Candidate</th><th>Role</th><th>Requests</th>
+            <th>Input</th><th>Output</th><th>Cost</th>
+          </tr>
+        </thead>
+        <tbody><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel__title">Recent requests</h2>
+    <div class="table-wrap">
+      <table class="data-table" id="recent-table">
+        <thead>
+          <tr>
+            <th>Time</th><th>Candidate</th><th>Input</th>
+            <th>Output</th><th>Total</th><th>Cost</th>
+          </tr>
+        </thead>
+        <tbody><tr><td colspan="6" class="empty-row">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

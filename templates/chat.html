@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Chat — Prep Room{% endblock %}
+{% block nav_chat %}is-active{% endblock %}
+{% block body_class %}chat-body{% endblock %}
+
+{% block content %}
+<section class="chat">
+  <div class="chat__meta">
+    <div>
+      <p class="eyebrow">Coaching session</p>
+      <h1 class="chat__title">{{ session.onboarding_data.target_role }} <span class="chat__title-sep">·</span> {{ session.onboarding_data.experience_level }}</h1>
+    </div>
+    {% if session.onboarding_data.weak_areas %}
+    <div class="tag-row">
+      {% for area in session.onboarding_data.weak_areas %}
+        <span class="tag">{{ area }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="chat__window" id="chat-window">
+    {% if not messages %}
+    <div class="chat__empty">
+      <p>Say hello, or ask your coach for a warm-up question for a
+        {{ session.onboarding_data.target_role }} interview.</p>
+    </div>
+    {% endif %}
+    {% for m in messages %}
+      <div class="bubble bubble--{{ m.role }}">
+        <span class="bubble__label">{{ "You" if m.role == "user" else "Coach" }}</span>
+        <p>{{ m.content }}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <form id="chat-form" class="chat__input">
+    <textarea id="chat-message" placeholder="Ask for a mock question, or paste an answer for feedback…" rows="1" required></textarea>
+    <button type="submit" class="btn btn--primary" id="chat-send">Send</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.PREP_ROOM = { sessionId: {{ session.id }} };
+</script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
