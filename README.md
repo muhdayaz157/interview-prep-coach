@@ -115,28 +115,40 @@ as logging a fake one would.
 
 ## 5. Pricing rates used
 
-Model: **`gemini-2.5-flash-lite`** — cheapest current GA text model, Free
-tier available (generous limits, good for classroom-scale testing), so it's
-a reasonable default to build against. Swap it via `GEMINI_MODEL` in `.env`.
+Model: **`gemini-3.1-flash-lite`** — cheapest model confirmed to work on
+**newly created** API keys as of August 2026. Swap it via `GEMINI_MODEL` in
+`.env`; every model in the table below is a valid value.
+
+> **Why not 2.5 Flash-Lite, the cheapest model overall?** It's still listed
+> on Google's pricing page, but starting a few weeks before this was
+> written, Google began returning `404 ... no longer available to new
+> users` for the *entire* 2.5 generation (and 1.5 before it) on freshly
+> created API keys/projects — this is confirmed by multiple independent
+> reports, not a one-off bug, and it isn't reflected in the official
+> deprecation schedule yet. If your key is old enough to still have 2.5
+> access, `gemini-2.5-flash-lite` is cheaper and works fine; if you get a
+> 404 like the one above, that's what's happening — switch to
+> `gemini-3.1-flash-lite` or `gemini-3.5-flash-lite`.
 
 Rates (Standard, Paid tier, per 1,000,000 tokens, USD):
 
-| | Input | Output |
-|---|---|---|
-| `gemini-2.5-flash-lite` | $0.10 | $0.40 |
+| Model | Input | Output | New-key access |
+|---|---|---|---|
+| `gemini-3.1-flash-lite` | $0.25 | $1.50 | ✅ confirmed working |
+| `gemini-3.5-flash-lite` | $0.30 | $2.50 | ✅ confirmed working |
+| `gemini-3-flash-preview` | $0.50 | $3.00 | ✅ confirmed working |
+| `gemini-2.5-flash-lite` | $0.10 | $0.40 | ⚠️ 404s on new keys |
+| `gemini-2.5-flash` | $0.30 | $2.50 | ⚠️ 404s on new keys |
 
 **Source:** [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)
 **Verified:** August 4, 2026.
 
-`config.py` also carries rates for a few other current models
-(`gemini-2.5-flash`, `gemini-3-flash-preview`, `gemini-3.1-flash-lite`,
-`gemini-3.5-flash-lite`) in case you want to switch models or do the
-side-by-side comparison stretch goal — but **re-check the live pricing page
-before you submit**, since Google has shipped three model generations
-(2.5 → 3 → 3.1 → 3.5) in the months leading up to this, and 2.5 Flash-Lite
-itself is slated for deprecation on October 16, 2026. That volatility is
-exactly why the assignment wants you to look this up yourself instead of
-trusting a hardcoded number from a previous semester.
+This table is going to keep moving — Google shipped four model generations
+(2.5 → 3 → 3.1 → 3.5) in the months leading up to this, on top of the
+new-key access change above. That volatility is exactly why the assignment
+wants you to look this up yourself instead of trusting a hardcoded number
+from a previous semester — re-check the live pricing page before you
+submit, and re-check model availability if you regenerate your API key.
 
 Cost formula (`llm_service.estimate_cost`), applied to every call:
 
